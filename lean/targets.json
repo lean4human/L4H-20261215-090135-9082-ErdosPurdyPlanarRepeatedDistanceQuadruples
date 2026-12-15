@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "cf1f97636a62fb9d4fa65bac7e85f48bd8faf3cab639ce36e0ea094babaae2a3",
       "source": {
-        "revision": "72dd1c810ad1826b7c23dccd69b5c9e5430ef46a",
+        "revision": "63ad552f9375a738f4ab6811e3300cecefe251c1",
         "path": "README.md",
-        "sha256": "398741756896789084b3142dd021bf81efbbb39475fa783ebdd5e61d6fd6e99c",
+        "sha256": "8f946b223072819953baf20b48d5aa2c58120ce2f04d892b96a445a2fcf68581",
         "authors": [
           "Paul Erdős",
           "George Purdy"
