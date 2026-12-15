@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-090135-9082-ErdosPurdyPlanarRepeatedDistanceQuadruples",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cf1f97636a62fb9d4fa65bac7e85f48bd8faf3cab639ce36e0ea094babaae2a3",
+      "source": {
+        "revision": "72dd1c810ad1826b7c23dccd69b5c9e5430ef46a",
+        "path": "README.md",
+        "sha256": "398741756896789084b3142dd021bf81efbbb39475fa783ebdd5e61d6fd6e99c",
+        "authors": [
+          "Paul Erdős",
+          "George Purdy"
+        ],
+        "locator": "Section 4, opening paragraph, printed page 251. Erdős restated the conjecture in 1975 on page 104.",
+        "prior_credit": "Erdős and Purdy gave a lower bound with a logarithmic factor and a coarser upper bound. Chucheng Xiang and Skyler Niedzielski formalized those bounds in separate developments. Pach and Tardos bounded the planar isosceles-triangle count. Guth and Katz supply a sharper bound for the contribution of disjoint equal-length pairs."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $f(n)$ be the largest number of four-element subsets with a repeated distance in any set of $n$ distinct points in the Euclidean plane. Is it true that for every real $\\varepsilon>0$, $f(n)=O(n^{3+\\varepsilon})$ as $n\\to\\infty$?",
+          "title": "Erdős–Purdy conjecture on planar four-point sets with repeated distances",
+          "value": "The formal target fixes the extremal count and the near-cubic exponent. The count includes the contribution of isosceles triples and distinguishes the conjecture from the bounds already established."
+        },
+        "zh": {
+          "statement": "在含 $n$ 个不同点的欧氏平面点集中，记具有重复距离的四元素子集数的最大值为 $f(n)$。是否对每个实数 $\\varepsilon>0$，当 $n\\to\\infty$ 时均有 $f(n)=O(n^{3+\\varepsilon})$？",
+          "title": "埃尔德什–珀迪平面四点集重复距离猜想",
+          "value": "形式化目标固定四元素子集的极值和近三次指数。计数涵盖由等腰三点组产生的四点集，并保留猜想与已有上下界之间的差距。"
+        }
+      }
+    }
+  }
 }
