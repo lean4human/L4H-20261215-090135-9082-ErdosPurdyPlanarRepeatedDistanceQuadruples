@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "in any set of $n$ distinct points in the Euclidean plane.",
+      "id": "planar-domain",
+      "lean_fragment": "abbrev Erdos1087Plane := EuclideanSpace ℝ (Fin 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It has a repeated distance if at least two of its six unordered point pairs have the same Euclidean distance.",
+      "id": "repeated-distance",
+      "lean_fragment": "S.offDiag.image (fun pair => dist pair.1 pair.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each four-element subset contributes at most once.",
+      "id": "four-element-count",
+      "lean_fragment": "((P.powersetCard 4).filter (fun S => (erdos1087Distances S).card < 6)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $f(n)$ be the largest number of four-element subsets with a repeated distance in any set of $n$ distinct points in the Euclidean plane.",
+      "id": "extremal-maximum",
+      "lean_fragment": "sSup {m : ℕ | ∃ P : Finset Erdos1087Plane, P.card = n ∧ erdos1087DegenerateCount P = m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every real $\\varepsilon>0$, $f(n)=O(n^{3+\\varepsilon})$ as $n\\to\\infty$?",
+      "id": "near-cubic-bound",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n    (fun n : ℕ => (erdos1087Maximum n : ℝ)) =O[atTop]\n      (fun n : ℕ => (n : ℝ) ^ (3 + ε))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-63ad552f9375a738f4ab6811e3300cecefe251c1",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the maximum over planar point sets precise and asks for an upper bound with exponent three plus every positive real margin.",
+      "credit": "Paul Erdős and George Purdy posed the conjecture and stated the historical bounds in 1971. Erdős restated it in 1975. Chucheng Xiang and Skyler Niedzielski formalized the logarithmic lower bound and the upper bound with exponent seven halves in separate developments. Guth and Katz bound the disjoint-pair contribution, and Pach and Tardos bound isosceles triples.",
+      "motivation": "Determine how often equal distances force four points in a planar set to contribute to an extremal count.",
+      "statement": "Let $f(n)$ be the largest number of four-element subsets with a repeated distance in any set of $n$ distinct points in the Euclidean plane. Is it true that for every real $\\varepsilon>0$, $f(n)=O(n^{3+\\varepsilon})$ as $n\\to\\infty$?",
+      "title": "Erdős–Purdy conjecture on planar four-point sets with repeated distances"
+    },
+    "zh": {
+      "contribution": "固定目标精确规定平面四点子集数的最大值，询问上界的指数能否取三加任意正实数。",
+      "credit": "埃尔德什和珀迪于 1971 年提出猜想并给出历史界，埃尔德什于 1975 年重述。Chucheng Xiang 和 Skyler Niedzielski 各自形式化了带对数因子的下界和指数为二分之七的上界。Guth 和 Katz 的结果适用于不相交的等长点对，Pach 和 Tardos 给出等腰三角形计数的上界。",
+      "motivation": "给定平面上的不同点，研究距离重复会使多少四点子集被计入极值。",
+      "statement": "在含 $n$ 个不同点的欧氏平面点集中，记具有重复距离的四元素子集数的最大值为 $f(n)$。是否对每个实数 $\\varepsilon>0$，当 $n\\to\\infty$ 时均有 $f(n)=O(n^{3+\\varepsilon})$？",
+      "title": "埃尔德什–珀迪平面四点集重复距离猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-090135-9082-ErdosPurdyPlanarRepeatedDistanceQuadruples",
+  "review_scope": {
+    "boundary_cases": "点数不足四时计数为零。共线四点和共端点等距见证可以计入，同一子集始终至多计一次。",
+    "correspondence": {
+      "conclusion": "对每个正实数 ε，最大值在自然数趋于无穷时为 O(n^(3+ε))。",
+      "correspondence": "原刊逐个正 ε 所要求的最终严格上界与逐个正 ε 的大 O 上界等价，取一半余量可吸收常数。",
+      "definitions": "四点集六个无序点对的距离值少于六种时计一次，并在恰含 n 个点的所有配置上取最大值。",
+      "hypotheses": "输入为实欧氏平面中的互异点，允许共线和共端点。误差指数是任意正实数。",
+      "reviewer": "site-review-bjtm91LPl8KJ_ExOefpqp5DYG9Jsr1eorHXPFnovt3E",
+      "scope": "评审覆盖第 4 节首段的近三次猜想。原刊后续三角形问题和一般精确极值估计属于其他问题。两条历史界作为出处和已知进展。",
+      "source_statement": "1971 年第 251 页第 4 节首段提出四点重复距离的近三次猜想，1975 年第 104 页重述。"
+    },
+    "dependencies": "冻结目标使用 Mathlib 的欧氏空间、有限集、自然数上确界、实幂和 Asymptotics.IsBigO。固定上游和 Palomar 记录提供语义及归功依据。",
+    "domains": "点取二维实欧氏空间中的元素，点集是有限集，规模和计数是自然数，渐近比较为实值函数。",
+    "nonvacuity": "横轴可提供任意有限规模的不同点，任意配置的计数至多为 n 选 4，因此最大值存在且可取到。",
+    "preparer": "site-publication-63ad552f9375a738f4ab6811e3300cecefe251c1",
+    "reviewer": "site-review-bjtm91LPl8KJ_ExOefpqp5DYG9Jsr1eorHXPFnovt3E",
+    "source_sha256": "8f946b223072819953baf20b48d5aa2c58120ce2f04d892b96a445a2fcf68581",
+    "target_digest": "cf1f97636a62fb9d4fa65bac7e85f48bd8faf3cab639ce36e0ea094babaae2a3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "George Purdy"
+    ],
+    "locator": "Section 4, opening paragraph, printed page 251. Erdős restated the conjecture in 1975 on page 104.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Purdy gave a lower bound with a logarithmic factor and a coarser upper bound. Chucheng Xiang and Skyler Niedzielski formalized those bounds in separate developments. Pach and Tardos bounded the planar isosceles-triangle count. Guth and Katz supply a sharper bound for the contribution of disjoint equal-length pairs.",
+    "revision": "63ad552f9375a738f4ab6811e3300cecefe251c1",
+    "sha256": "8f946b223072819953baf20b48d5aa2c58120ce2f04d892b96a445a2fcf68581"
+  },
+  "source_digest": "8f946b223072819953baf20b48d5aa2c58120ce2f04d892b96a445a2fcf68581",
+  "sources": {
+    "README.md": {
+      "sha256": "8f946b223072819953baf20b48d5aa2c58120ce2f04d892b96a445a2fcf68581"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Asymptotics.Defs\nimport Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Data.Finset.Powerset\n\n/-\nAdapted from google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/1087.lean,\ncommit 9bc65daced6ad17f08f3fada894af359ce75c38b, and the Mathlib-only definitions in\nxccElephant/justin-sun-prize-lean, FCPalomar/Erdos1087/Challenge.lean,\ncommit 57858ecce29f3a3d80ffd25bb0945909c0a46f81.\n\nCopyright 2026 The Formal Conjectures Authors.\nCopyright 2026 Chucheng Xiang.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nopen Filter Asymptotics\n\nabbrev Erdos1087Plane := EuclideanSpace ℝ (Fin 2)\n\n/-- Distances between distinct points, counted once per distance value. -/\nnoncomputable def erdos1087Distances (S : Finset Erdos1087Plane) : Finset ℝ :=\n  S.offDiag.image (fun pair => dist pair.1 pair.2)\n\n/-- The number of four-element subsets in which at least two edge lengths coincide. -/\nnoncomputable def erdos1087DegenerateCount (P : Finset Erdos1087Plane) : ℕ := by\n  classical\n  exact ((P.powersetCard 4).filter (fun S => (erdos1087Distances S).card < 6)).card\n\n/-- The maximum degenerate count over planar sets of exactly n distinct points. -/\nnoncomputable def erdos1087Maximum (n : ℕ) : ℕ :=\n  sSup {m : ℕ | ∃ P : Finset Erdos1087Plane, P.card = n ∧ erdos1087DegenerateCount P = m}\n\n/-- Erdős–Purdy's near-cubic bound for repeated-distance four-point sets. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε →\n    (fun n : ℕ => (erdos1087Maximum n : ℝ)) =O[atTop]\n      (fun n : ℕ => (n : ℝ) ^ (3 + ε))\n",
+    "state": "preparing",
+    "target_digest": "cf1f97636a62fb9d4fa65bac7e85f48bd8faf3cab639ce36e0ea094babaae2a3"
+  },
+  "target_id": "proposition"
+}
