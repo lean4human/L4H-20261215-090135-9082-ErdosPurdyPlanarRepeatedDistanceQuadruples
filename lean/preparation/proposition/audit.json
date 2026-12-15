@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n 等于零时空点集符合条件，点数不足四时计数为零。",
+      "clause": "planar-domain",
+      "conclusion": "极值的取值对象与原刊相同，均为欧氏平面中的 n 个不同点。",
+      "definitions": "Fin 2 恰有两个坐标，EuclideanSpace 赋予实二维空间欧氏度量。",
+      "dependencies": "PiL2 提供二维欧氏空间和距离，Finset 基数约束点集大小。",
+      "hypotheses": "Finset 的成员互异，P.card = n 规定点数，点集允许含有共线点。",
+      "nonvacuity": "对任意自然数 n，取横轴上前 n 个整数点即可满足点数条件。",
+      "quantifiers": "对每个自然数 n，极值定义遍历基数恰为 n 的所有平面有限点集。",
+      "scope_and_credit": "1975 年重述明言各点不同，1971 年原问给出平面和六个距离。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "横轴上坐标为 0、1、2、8 的四点只有两个相邻点对重复距离 1，它们共用端点。",
+      "clause": "repeated-distance",
+      "conclusion": "六个无序点对的距离像基数小于六，当且仅当至少两个不同点对等距。",
+      "definitions": "offDiag 排除自对，距离对称使两个方向有同一像值，image 再去除距离值的重复。",
+      "dependencies": "该判据使用欧氏 dist 的对称性和有限集 image 的去重语义。",
+      "hypotheses": "四元素条件给出恰好六个无序点对，共端点或不相交的两对均可比较。",
+      "nonvacuity": "横轴上坐标为 0、1、3、7 的四点给出 1、2、3、4、6、7 六种距离，计数条件可以失败。",
+      "quantifiers": "在一个四点子集内检查所有互异点对，任意两个不同的无序点对都可成为等距见证。",
+      "scope_and_credit": "Guth 和 Katz 的命题 2.2 可通过四点见证注入处理不相交等长边。共端点的情形由等腰三点组选第四点处理。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "小于四点时可选子集为空，恰好四点时计数只能为零或一。",
+      "clause": "four-element-count",
+      "conclusion": "外层 card 统计满足条件的四点子集数，每个合格子集恰贡献一次。",
+      "definitions": "powersetCard 4 枚举四元素子集，filter 保留距离像基数小于六的项。",
+      "dependencies": "Mathlib 的 powersetCard 和 filter 在 Finset 上运算，子集作为元素自动去重。",
+      "hypotheses": "每个被计的子集都包含四个互异点，点对的排列和见证个数不会增加其权重。",
+      "nonvacuity": "矩形的两对对边和两条对角线都提供重复距离，四个顶点作为一个子集只计一次。",
+      "quantifiers": "遍历 P 的所有四元素子集，再保留满足距离像基数条件的子集。",
+      "scope_and_credit": "原刊数的是四点组合。Skyler Niedzielski 的变体同样筛选四元素子集后取基数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 小于四时所有配置的计数均为零，候选集合恰为只含零的集合。",
+      "clause": "extremal-maximum",
+      "conclusion": "sSup 因而给出实际最大值，对每个 n 点集成立的统一上界等价于约束该最大值。",
+      "definitions": "候选自然数有组合数 n 选 4 的共同上界，非空有界自然数集合的上确界可取到。",
+      "dependencies": "自然数上确界的最大值性质依赖候选非空及 powersetCard 的组合数上界。",
+      "hypotheses": "任意 n 存在 n 个不同平面点，每个合格子集来自全部四元素子集。",
+      "nonvacuity": "n 等于四时矩形给出计数一，候选最大值也受一限制，故最大值确为一。",
+      "quantifiers": "对每个自然数 n，候选值 m 来自某个恰有 n 点的有限点集。",
+      "scope_and_credit": "原刊明确讨论最大值，两套历史界的 Lean 形式化也以同一个极值函数为对象。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "渐近命题只要求最终成立，包含 n 等于零在内的有限前缀不改变判定。",
+      "clause": "near-cubic-bound",
+      "conclusion": "原刊逐个 ε 的最终严格上界蕴含常数为一的大 O 界。反向将大 O 用于 ε 的一半，再以 n 的 ε 半次幂吸收常数。",
+      "definitions": "自然数极值经实数强制转换后比较。atTop 表示沿自然数趋于无穷，右侧用实幂。",
+      "dependencies": "Lean 目标仅调用 Mathlib 的大 O、欧氏空间、实幂和有限集定义即可陈述该命题。",
+      "hypotheses": "ε 可以任意接近零。对充分大的正 n，两边非负，大 O 的范数不改变不等式。",
+      "nonvacuity": "对数下界与任意正幂余量相容。指数为 7/2 的粗上界只直接处理 ε 大于或等于 1/2。",
+      "quantifiers": "先固定任意正实数 ε，再允许大 O 常数和自然数阈值随 ε 选取。",
+      "scope_and_credit": "近三次猜想归于 Erdős 和 Purdy。Niedzielski 与 Xiang 各自形式化的是 n³ log n 下界和 n^(7/2) 上界。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "64b3e318e7943c2175175c837e81bf1a72c6b6aa8ea800ef350e6584ac558ed5",
+  "repository": "lean4human/L4H-20261215-090135-9082-ErdosPurdyPlanarRepeatedDistanceQuadruples",
+  "reviewer_operation": "site-review-bjtm91LPl8KJ_ExOefpqp5DYG9Jsr1eorHXPFnovt3E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1971 年第 251 页第 4 节首段和 1975 年第 104 页给出同一平面计数、同一指数及两条历史界。双语题面逐项对应冻结 Lean。对每个正 ε 使用严格界或大 O 的区别可通过减半 ε 消去，故改写保持同一命题。",
+  "source_digest": "8f946b223072819953baf20b48d5aa2c58120ce2f04d892b96a445a2fcf68581",
+  "target_id": "proposition"
+}
